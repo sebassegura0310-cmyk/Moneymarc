@@ -3,18 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#2b0d52">
-  <title>Referencias y Comentarios - Créditos Rápidos</title>
-  
+  <meta name="theme-color" content="#061d17">
+  <title>Referencias y Comentarios | Especial Navidad</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #1f0838 0%, #3b126b 50%, #5a1fa8 100%);
-      --card-bg: rgba(255, 255, 255, 0.07);
-      --card-border: rgba(255, 255, 255, 0.12);
-      --text-color: #f3eafa;
-      --text-muted: #d0bce6;
+      --bg-gradient: radial-gradient(circle at 50% 10%, #134a3a 0%, #07221b 52%, #03110d 100%);
+      --card-bg: rgba(12, 36, 29, 0.75);
+      --card-border: rgba(247, 208, 107, 0.28);
+      --text-color: #fffaf0;
+      --text-muted: #e8dcc5;
       --blanco: #ffffff;
-      --verde: #00ff88;
+      --rojo: #d41c38;
+      --rojo-oscuro: #7d091b;
+      --dorado: #f7d06b;
+      --verde: #2ed573;
     }
 
     * {
@@ -24,56 +31,149 @@
     }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background: var(--bg-gradient);
       color: var(--text-color);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px;
+      padding: 24px 18px 36px;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(247, 208, 107, 0.12) 0%, rgba(212, 28, 56, 0.07) 45%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #nieve {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* GUIRNALDA SUPERIOR */
+    .luces-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .cable-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 26px;
+    }
+
+    .luces {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 10px;
+    }
+
+    .bombilla {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 7px;
+    }
+
+    .bombilla:nth-child(odd) { margin-top: 12px; }
+
+    .bombilla::before {
+      content: '';
+      width: 6px;
+      height: 5px;
+      background: #1d2622;
+      border-radius: 1px;
+      border-bottom: 1px solid #4a5952;
+    }
+
+    .bombilla span {
+      width: 9px;
+      height: 14px;
+      border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+      animation: parpadeo 2s infinite ease-in-out;
+    }
+
+    .bombilla:nth-child(4n+1) span { background: #ff4757; box-shadow: 0 2px 12px #ff4757; }
+    .bombilla:nth-child(4n+2) span { background: #ffd32a; box-shadow: 0 2px 12px #ffd32a; animation-delay: .5s; }
+    .bombilla:nth-child(4n+3) span { background: #2ed573; box-shadow: 0 2px 12px #2ed573; animation-delay: 1s; }
+    .bombilla:nth-child(4n+4) span { background: #ff9f43; box-shadow: 0 2px 12px #ff9f43; animation-delay: 1.5s; }
+
+    @keyframes parpadeo {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .45; transform: scale(0.94); }
     }
 
     /* BARRA SUPERIOR */
     .top-nav {
       width: 100%;
       max-width: 520px;
+      margin-top: 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       margin-bottom: 16px;
+      position: relative;
+      z-index: 2;
     }
 
     .btn-volver {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.12);
+      gap: 7px;
+      background: rgba(255, 250, 240, 0.08);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(247, 208, 107, 0.32);
       color: var(--blanco);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       padding: 8px 16px;
       border-radius: 50px;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
     }
 
     .btn-volver:hover {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(247, 208, 107, 0.16);
       transform: translateX(-3px);
     }
 
     .badge-verificado {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-size: 0.75rem;
       color: var(--verde);
-      background: rgba(0, 255, 136, 0.1);
-      border: 1px solid rgba(0, 255, 136, 0.25);
-      padding: 5px 10px;
-      border-radius: 20px;
+      background: rgba(46, 213, 115, 0.12);
+      border: 1px solid rgba(46, 213, 115, 0.3);
+      padding: 6px 12px;
+      border-radius: 50px;
       font-weight: 600;
     }
 
@@ -82,57 +182,97 @@
       width: 100%;
       max-width: 520px;
       background: var(--card-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--card-border);
-      border-radius: 28px;
-      padding: 30px 22px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      border-radius: 30px;
+      padding: 32px 22px 28px;
+      box-shadow:
+        0 25px 55px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
       position: relative;
       overflow: hidden;
+      z-index: 1;
     }
 
     .container::before {
       content: '';
       position: absolute;
       top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60%;
-      height: 4px;
-      background: linear-gradient(90deg, transparent, #b24be8, transparent);
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--rojo) 0 14px,
+        #fff8eb 14px 24px,
+        var(--dorado) 24px 28px
+      );
+    }
+
+    .sparkle {
+      position: absolute;
+      color: var(--dorado);
+      opacity: 0.4;
+      pointer-events: none;
+      animation: titilar 3.4s infinite ease-in-out;
+    }
+    .sparkle.s1 { top: 24px; left: 22px; font-size: 0.9rem; }
+    .sparkle.s2 { top: 34px; right: 24px; font-size: 1.05rem; animation-delay: 1.3s; }
+
+    @keyframes titilar {
+      0%, 100% { opacity: 0.25; transform: scale(0.9); }
+      50% { opacity: 0.8; transform: scale(1.15); }
     }
 
     .header-reseñas {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
+    }
+
+    .etiqueta-navidad {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--dorado);
+      background: rgba(212, 28, 56, 0.22);
+      border: 1px solid rgba(247, 208, 107, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
     .header-reseñas h1 {
-      font-size: 1.65rem;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.95rem;
       font-weight: 800;
-      color: var(--blanco);
+      background: linear-gradient(180deg, #ffffff 25%, #f7e3b5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
     }
 
     .header-reseñas p {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     /* RESUMEN DE CALIFICACIÓN */
     .rating-summary {
-      background: rgba(0, 0, 0, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(4, 17, 13, 0.45), rgba(7, 29, 23, 0.65));
+      border: 1px solid rgba(247, 208, 107, 0.25);
+      border-radius: 20px;
       padding: 16px;
       display: flex;
       align-items: center;
       justify-content: space-around;
       margin-bottom: 24px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
     .rating-score {
@@ -140,16 +280,18 @@
     }
 
     .rating-score .numero {
-      font-size: 2.2rem;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.3rem;
       font-weight: 800;
-      color: var(--blanco);
+      color: var(--dorado);
       line-height: 1;
     }
 
     .rating-score .estrellas {
-      color: #fbbf24;
+      color: #ffd32a;
       font-size: 0.95rem;
-      margin: 4px 0;
+      margin: 5px 0 3px;
+      letter-spacing: 1px;
     }
 
     .rating-score .total {
@@ -159,14 +301,14 @@
 
     .rating-divider {
       width: 1px;
-      height: 45px;
-      background: rgba(255, 255, 255, 0.12);
+      height: 48px;
+      background: linear-gradient(180deg, transparent, rgba(247, 208, 107, 0.35), transparent);
     }
 
     .rating-stats {
       font-size: 0.8rem;
       color: var(--text-muted);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .rating-stats strong {
@@ -182,44 +324,68 @@
     }
 
     .review-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 18px;
+      background: rgba(255, 250, 240, 0.05);
+      border: 1px solid rgba(247, 208, 107, 0.16);
+      border-radius: 20px;
       padding: 16px;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
     }
 
     .review-card:hover {
       transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.09);
+      background: rgba(255, 250, 240, 0.08);
+      border-color: rgba(247, 208, 107, 0.34);
     }
 
     .review-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
     .user-info {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
+      position: relative;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
     }
 
     .avatar {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #7209b7, #4361ee);
+      background: linear-gradient(135deg, #d41c38, #7d091b);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--blanco);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      flex-shrink: 0;
+      border: 1.5px solid rgba(247, 208, 107, 0.65);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .review-card:nth-child(even) .avatar {
+      background: linear-gradient(135deg, #1b8c62, #09422d);
+    }
+
+    .gorro-santa {
+      position: absolute;
+      top: -9px;
+      right: -5px;
+      font-size: 0.92rem;
+      transform: rotate(18deg);
+      pointer-events: none;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
     }
 
     .user-name {
@@ -239,44 +405,47 @@
     .review-date {
       font-size: 0.72rem;
       color: var(--text-muted);
+      margin-top: 1px;
     }
 
     .monto-pill {
-      background: rgba(0, 255, 136, 0.12);
-      border: 1px solid rgba(0, 255, 136, 0.25);
-      color: var(--verde);
+      background: rgba(247, 208, 107, 0.14);
+      border: 1px solid rgba(247, 208, 107, 0.4);
+      color: var(--dorado);
       font-size: 0.75rem;
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 20px;
+      padding: 5px 11px;
+      border-radius: 999px;
       white-space: nowrap;
     }
 
     .stars-row {
-      color: #fbbf24;
+      color: #ffd32a;
       font-size: 0.85rem;
       margin-bottom: 6px;
+      letter-spacing: 1px;
     }
 
     .review-text {
       font-size: 0.88rem;
-      line-height: 1.5;
-      color: #ede4f7;
+      line-height: 1.55;
+      color: #f5ebd6;
     }
 
-    /* FORMULARIO PARA DEJAR COMENTARIO */
+    /* FORMULARIO */
     .form-box {
-      background: rgba(0, 0, 0, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(4, 17, 13, 0.48), rgba(7, 29, 23, 0.65));
+      border: 1px solid rgba(247, 208, 107, 0.25);
+      border-radius: 20px;
       padding: 18px;
       margin-bottom: 22px;
     }
 
     .form-box h3 {
-      font-size: 0.95rem;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.05rem;
       margin-bottom: 12px;
-      color: var(--blanco);
+      color: var(--dorado);
       text-align: center;
     }
 
@@ -293,72 +462,101 @@
 
     input, textarea {
       width: 100%;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 250, 240, 0.07);
+      border: 1px solid rgba(247, 208, 107, 0.22);
       border-radius: 12px;
       padding: 10px 12px;
       color: var(--blanco);
       font-family: inherit;
       font-size: 0.85rem;
       outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     input::placeholder, textarea::placeholder {
-      color: rgba(255, 255, 255, 0.45);
+      color: rgba(232, 220, 197, 0.48);
     }
 
     input:focus, textarea:focus {
-      border-color: #b24be8;
+      border-color: var(--dorado);
+      background: rgba(255, 250, 240, 0.11);
     }
 
     .btn-publicar {
-      background: linear-gradient(135deg, #4361ee, #3a0ca3);
+      background: linear-gradient(135deg, #1b8c62 0%, #0d543a 100%);
       color: var(--blanco);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 11px;
+      border: 1px solid rgba(247, 208, 107, 0.42);
+      padding: 12px;
       border-radius: 12px;
       font-weight: 700;
       font-size: 0.88rem;
       cursor: pointer;
-      transition: all 0.3s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+      transition: all 0.25s ease;
     }
 
     .btn-publicar:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      filter: brightness(1.08);
     }
 
-    /* BOTÓN FINAL IR A SOLICITAR */
+    /* BOTÓN FINAL CTA */
     .btn-cta {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       width: 100%;
       padding: 16px 20px;
       border-radius: 16px;
       font-weight: 700;
       font-size: 1.02rem;
+      letter-spacing: 0.4px;
       color: var(--blanco);
       text-decoration: none;
       text-align: center;
-      background: linear-gradient(135deg, #7209b7, #b5179e);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-      transition: all 0.3s ease;
+      background: linear-gradient(135deg, #e62240 0%, #a80d25 55%, #750718 100%);
+      border: 1px solid rgba(247, 208, 107, 0.45);
+      box-shadow: 0 10px 24px rgba(168, 13, 37, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: all 0.28s ease;
     }
 
     .btn-cta:hover {
       transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 14px 30px rgba(212, 28, 56, 0.55);
+      filter: brightness(1.06);
     }
 
     footer {
       margin-top: 20px;
-      font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.78rem;
+      color: rgba(255, 248, 232, 0.65);
       text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 440px) {
+      .input-row { flex-direction: column; }
+      .top-nav { flex-wrap: wrap; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      #nieve { display: none; }
     }
   </style>
 </head>
 <body>
+
+  <canvas id="nieve"></canvas>
+
+  <div class="luces-wrapper">
+    <svg class="cable-svg" viewBox="0 0 1200 28" preserveAspectRatio="none">
+      <path d="M0,4 Q150,20 300,6 T600,6 T900,6 T1200,6" fill="none" stroke="#182420" stroke-width="2.5"/>
+    </svg>
+    <div class="luces" id="luces"></div>
+  </div>
 
   <nav class="top-nav">
     <a href="/" class="btn-volver">← Volver al inicio</a>
@@ -366,7 +564,11 @@
   </nav>
 
   <div class="container">
+    <span class="sparkle s1">✦</span>
+    <span class="sparkle s2">✧</span>
+
     <div class="header-reseñas">
+      <div class="etiqueta-navidad">🎄 Edición Navideña ❄️</div>
       <h1>Clientes Satisfechos</h1>
       <p>Conoce las experiencias de personas que ya recibieron su préstamo rápido y sin pagos por adelantado.</p>
     </div>
@@ -392,7 +594,10 @@
       <div class="review-card">
         <div class="review-header">
           <div class="user-info">
-            <div class="avatar">RM</div>
+            <div class="avatar-wrap">
+              <div class="avatar">RM</div>
+              <span class="gorro-santa" aria-hidden="true">🎅</span>
+            </div>
             <div>
               <div class="user-name">Roberto Méndez <span class="check-verified">✔</span></div>
               <div class="review-date">Hace un momento • Préstamo aprobado</div>
@@ -407,7 +612,9 @@
       <div class="review-card">
         <div class="review-header">
           <div class="user-info">
-            <div class="avatar">IP</div>
+            <div class="avatar-wrap">
+              <div class="avatar">IP</div>
+            </div>
             <div>
               <div class="user-name">Ivána Paredes <span class="check-verified">✔</span></div>
               <div class="review-date">Hace 1 minuto • Préstamo aprobado</div>
@@ -422,7 +629,10 @@
       <div class="review-card">
         <div class="review-header">
           <div class="user-info">
-            <div class="avatar">DG</div>
+            <div class="avatar-wrap">
+              <div class="avatar">DG</div>
+              <span class="gorro-santa" aria-hidden="true">🎅</span>
+            </div>
             <div>
               <div class="user-name">Darley Gómez <span class="check-verified">✔</span></div>
               <div class="review-date">Hace 2 minutos • Préstamo aprobado</div>
@@ -437,7 +647,9 @@
       <div class="review-card">
         <div class="review-header">
           <div class="user-info">
-            <div class="avatar">MB</div>
+            <div class="avatar-wrap">
+              <div class="avatar">MB</div>
+            </div>
             <div>
               <div class="user-name">Martha Benítez <span class="check-verified">✔</span></div>
               <div class="review-date">Hace 4 minutos • Préstamo aprobado</div>
@@ -452,7 +664,9 @@
       <div class="review-card">
         <div class="review-header">
           <div class="user-info">
-            <div class="avatar">JZ</div>
+            <div class="avatar-wrap">
+              <div class="avatar">JZ</div>
+            </div>
             <div>
               <div class="user-name">Jhonatan Zamora <span class="check-verified">✔</span></div>
               <div class="review-date">Hace 7 minuto • Préstamo aprobado</div>
@@ -468,25 +682,81 @@
 
     <!-- FORMULARIO PARA DEJAR NUEVA REFERENCIA -->
     <div class="form-box">
-      <h3>¿Ya recibiste tu crédito? Deja tu referencia</h3>
+      <h3>🎁 ¿Ya recibiste tu crédito? Deja tu referencia</h3>
       <form id="form-reseña" class="input-group">
         <div class="input-row">
           <input type="text" id="nombre-cliente" placeholder="Tu nombre (ej. Carlos R.)" required>
           <input type="text" id="monto-cliente" placeholder="Monto (ej. $4,000 MXN)" required>
         </div>
         <textarea id="comentario-cliente" rows="2" placeholder="Cuéntanos tu experiencia con el préstamo..." required></textarea>
-        <button type="submit" class="btn-publicar">Publicar Comentario</button>
+        <button type="submit" class="btn-publicar">✨ Publicar Comentario</button>
       </form>
     </div>
 
-    <a href="/" class="btn-cta">SOLICITAR MI CRÉDITO AHORA</a>
+    <a href="/" class="btn-cta">
+      <span>🎄</span>
+      <span>SOLICITAR MI CRÉDITO AHORA</span>
+    </a>
   </div>
 
   <footer>
-    Créditos Rápidos y Seguros • Todos los testimonios son de usuarios verificados
+    Créditos Rápidos y Seguros • ¡Felices Fiestas! • Todos los testimonios son de usuarios verificados ❄️
   </footer>
 
   <script>
+    // Luces navideñas
+    const luces = document.getElementById("luces");
+    const n = Math.ceil(window.innerWidth / 44);
+    for (let i = 0; i < n; i++) {
+      const bombilla = document.createElement("div");
+      bombilla.className = "bombilla";
+      bombilla.appendChild(document.createElement("span"));
+      luces.appendChild(bombilla);
+    }
+
+    // Nieve con profundidad
+    const c = document.getElementById("nieve");
+    const ctx = c.getContext("2d");
+    let copos = [];
+    function ajustar() {
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+    }
+    ajustar();
+    window.addEventListener("resize", ajustar);
+
+    for (let i = 0; i < 75; i++) {
+      const profundidad = Math.random();
+      copos.push({
+        x: Math.random() * c.width,
+        y: Math.random() * c.height,
+        r: profundidad * 2.4 + 0.8,
+        v: profundidad * 0.85 + 0.35,
+        o: profundidad * 0.5 + 0.22,
+        d: Math.random() * Math.PI * 2
+      });
+    }
+
+    function nevar() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      copos.forEach(f => {
+        f.y += f.v;
+        f.d += 0.012;
+        f.x += Math.sin(f.d) * 0.4;
+        if (f.y > c.height + 6) {
+          f.y = -6;
+          f.x = Math.random() * c.width;
+        }
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(255, 250, 240, ${f.o})`;
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      requestAnimationFrame(nevar);
+    }
+    nevar();
+
+    // Publicar nueva reseña
     document.getElementById('form-reseña').addEventListener('submit', function(e) {
       e.preventDefault();
 
@@ -496,12 +766,10 @@
 
       if (!nombre || !monto || !comentario) return;
 
-      // Formatear monto si no lleva signo +
       if (!monto.startsWith('+')) {
         monto = '+' + (monto.startsWith('$') ? monto : '$' + monto);
       }
 
-      // Obtener iniciales
       const partes = nombre.split(' ');
       const iniciales = partes.length > 1
         ? (partes[0][0] + partes[1][0]).toUpperCase()
@@ -509,11 +777,14 @@
 
       const nuevaTarjeta = document.createElement('div');
       nuevaTarjeta.className = 'review-card';
-      nuevaTarjeta.style.borderColor = 'rgba(0, 255, 136, 0.4)';
+      nuevaTarjeta.style.borderColor = 'rgba(247, 208, 107, 0.55)';
       nuevaTarjeta.innerHTML = `
         <div class="review-header">
           <div class="user-info">
-            <div class="avatar">${iniciales}</div>
+            <div class="avatar-wrap">
+              <div class="avatar">${iniciales}</div>
+              <span class="gorro-santa" aria-hidden="true">🎅</span>
+            </div>
             <div>
               <div class="user-name">${nombre} <span class="check-verified">✔</span></div>
               <div class="review-date">Justo ahora • Recién publicado</div>
