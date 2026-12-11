@@ -673,7 +673,7 @@
       setTimeout(() => {
         const item = actividades[indice];
         notifText.innerHTML = `<strong>${item.nombre}</strong> ${item.texto} <span class="monto-destacado">${item.monto}</span>`;
-        notifTime.textContent = "Ejemplo ilustrativo";
+        notifTime.textContent = "";
         toast.classList.add('visible');
         indice = (indice + 1) % actividades.length;
       }, 1500);
