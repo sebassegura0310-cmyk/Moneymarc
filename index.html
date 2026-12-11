@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#2b0d52">
-  <title>Créditos Rápidos y Seguros</title>
-  
+  <meta name="theme-color" content="#0b3d2e">
+  <title>Créditos Navideños</title>
+
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #1f0838 0%, #3b126b 50%, #5a1fa8 100%);
-      --card-bg: rgba(255, 255, 255, 0.07);
-      --card-border: rgba(255, 255, 255, 0.12);
-      --text-color: #f3eafa;
-      --text-muted: #d0bce6;
+      --bg-gradient: linear-gradient(160deg, #061f18 0%, #0b3d2e 55%, #14573f 100%);
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text-color: #fff6e5;
+      --text-muted: #f0dfc2;
       --blanco: #ffffff;
+      --rojo: #c8102e;
+      --rojo-oscuro: #8f0a20;
+      --dorado: #f4c95d;
+      --verde: #0f6b4a;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -36,33 +36,74 @@
       position: relative;
     }
 
+    /* NIEVE */
+    #nieve {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* LUCES NAVIDEÑAS */
+    .luces {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 34px;
+      display: flex;
+      justify-content: space-around;
+      z-index: 2;
+      pointer-events: none;
+      border-top: 2px solid #1a1a1a;
+      border-top-left-radius: 0;
+    }
+    .luces span {
+      width: 10px;
+      height: 16px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      margin-top: 2px;
+      animation: parpadeo 1.6s infinite ease-in-out;
+    }
+    .luces span:nth-child(4n+1) { background: #ff3b3b; box-shadow: 0 0 12px #ff3b3b; }
+    .luces span:nth-child(4n+2) { background: #ffd23f; box-shadow: 0 0 12px #ffd23f; animation-delay: .4s; }
+    .luces span:nth-child(4n+3) { background: #3bff9a; box-shadow: 0 0 12px #3bff9a; animation-delay: .8s; }
+    .luces span:nth-child(4n+4) { background: #4cc3ff; box-shadow: 0 0 12px #4cc3ff; animation-delay: 1.2s; }
+    @keyframes parpadeo {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .3; }
+    }
+
     .landing-container {
       width: 100%;
       max-width: 480px;
+      margin-top: 36px;
       background: var(--card-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--card-border);
       border-radius: 28px;
       padding: 36px 28px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
       text-align: center;
       position: relative;
       overflow: hidden;
+      z-index: 1;
     }
 
+    /* Franja tipo listón navideño */
     .landing-container::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60%;
-      height: 4px;
-      background: linear-gradient(90deg, transparent, #b24be8, transparent);
+      top: 0; left: 0;
+      width: 100%;
+      height: 6px;
+      background: repeating-linear-gradient(
+        45deg,
+        var(--rojo) 0 14px,
+        var(--blanco) 14px 28px
+      );
     }
 
-    /* NUEVO BOTÓN DE REFERENCIAS CON ANIMACIÓN DE DESTELLO Y PULSO */
+    /* BOTÓN DE REFERENCIAS */
     .btn-referencias-glow {
       display: flex;
       align-items: center;
@@ -70,17 +111,15 @@
       gap: 10px;
       width: 100%;
       padding: 13px 20px;
-      margin-bottom: 22px;
-      background: linear-gradient(135deg, rgba(114, 9, 183, 0.7), rgba(181, 23, 158, 0.7));
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: var(--blanco);
+      margin: 8px 0 22px;
+      background: linear-gradient(135deg, rgba(244, 201, 93, 0.95), rgba(214, 160, 40, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      color: #4a2c00;
       text-decoration: none;
       font-size: 0.95rem;
       font-weight: 700;
       border-radius: 16px;
-      box-shadow: 0 8px 25px rgba(178, 75, 232, 0.35);
+      box-shadow: 0 8px 25px rgba(244, 201, 93, 0.35);
       position: relative;
       overflow: hidden;
       cursor: pointer;
@@ -88,20 +127,12 @@
       transition: all 0.3s ease;
     }
 
-    /* Efecto de destello de luz que cruza el botón */
     .btn-referencias-glow::after {
       content: '';
       position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: linear-gradient(
-        60deg,
-        transparent 35%,
-        rgba(255, 255, 255, 0.25) 50%,
-        transparent 65%
-      );
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: linear-gradient(60deg, transparent 35%, rgba(255,255,255,0.55) 50%, transparent 65%);
       transform: rotate(30deg) translateX(-100%);
       animation: destello-luz 3s infinite;
     }
@@ -112,27 +143,24 @@
     }
 
     @keyframes pulso-boton {
-      0%, 100% { transform: scale(1); box-shadow: 0 8px 25px rgba(178, 75, 232, 0.35); }
-      50% { transform: scale(1.02); box-shadow: 0 12px 30px rgba(178, 75, 232, 0.6); }
+      0%, 100% { transform: scale(1); box-shadow: 0 8px 25px rgba(244, 201, 93, 0.35); }
+      50% { transform: scale(1.02); box-shadow: 0 12px 30px rgba(244, 201, 93, 0.6); }
     }
 
-    .btn-referencias-glow:hover {
-      opacity: 0.95;
-      transform: translateY(-2px);
-    }
+    .btn-referencias-glow:hover { opacity: 0.95; transform: translateY(-2px); }
 
     .logo-icon {
-      width: 80px;
-      height: 80px;
-      margin: 0 auto 20px;
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 18px;
       background: rgba(255, 255, 255, 0.1);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.5rem;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 2.7rem;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25), 0 0 0 4px rgba(244, 201, 93, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       animation: flotar 3s ease-in-out infinite;
     }
 
@@ -142,13 +170,21 @@
     }
 
     h1 {
-      font-size: 2.2rem;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 2.3rem;
       font-weight: 800;
       letter-spacing: 1px;
-      margin-bottom: 18px;
+      margin-bottom: 6px;
       color: var(--blanco);
-      text-transform: uppercase;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+
+    .subtitulo {
+      font-family: Georgia, serif;
+      font-style: italic;
+      color: var(--dorado);
+      font-size: 1.05rem;
+      margin-bottom: 18px;
     }
 
     .descripcion {
@@ -157,24 +193,22 @@
       color: var(--text-muted);
       margin-bottom: 22px;
       text-align: left;
-      background: rgba(0, 0, 0, 0.15);
+      background: rgba(0, 0, 0, 0.22);
       padding: 16px 18px;
       border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      border: 1px dashed rgba(244, 201, 93, 0.4);
     }
 
-    /* CAJA ESTÁTICA CON TAMAÑO FIJO */
+    /* NOTIFICACIÓN DE TAMAÑO FIJO */
     .toast-inline {
       width: 100%;
       height: 54px;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: #1f0838;
+      background: rgba(255, 252, 244, 0.96);
+      color: #0b3d2e;
       padding: 8px 14px;
       border-radius: 12px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
-      border: 1px solid rgba(168, 85, 247, 0.25);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(200, 16, 46, 0.3);
       display: flex;
       align-items: center;
       gap: 10px;
@@ -184,38 +218,26 @@
       text-align: left;
       overflow: hidden;
     }
+    .toast-inline.visible { opacity: 1; }
 
-    .toast-inline.visible {
-      opacity: 1;
-    }
-
-    .monto-destacado {
-      color: #059669;
-      font-weight: 700;
-    }
+    .monto-destacado { color: var(--rojo); font-weight: 700; }
 
     .punto-verde {
       position: relative;
-      width: 8px;
-      height: 8px;
-      background-color: #00ff88;
+      width: 8px; height: 8px;
+      background-color: #00c26e;
       border-radius: 50%;
       flex-shrink: 0;
-      box-shadow: 0 0 6px #00ff88;
+      box-shadow: 0 0 6px #00c26e;
     }
-
     .punto-verde::after {
       content: '';
       position: absolute;
-      top: -3px;
-      left: -3px;
-      right: -3px;
-      bottom: -3px;
+      top: -3px; left: -3px; right: -3px; bottom: -3px;
       border-radius: 50%;
-      border: 2px solid #00ff88;
+      border: 2px solid #00c26e;
       animation: pulso-radar 1.5s infinite;
     }
-
     @keyframes pulso-radar {
       0% { transform: scale(0.8); opacity: 1; }
       70% { transform: scale(2); opacity: 0; }
@@ -240,24 +262,17 @@
       text-decoration: none;
       text-align: center;
       transition: all 0.3s ease;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
       cursor: pointer;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
-    .btn-2 {
-      background: linear-gradient(135deg, #4361ee, #3a0ca3);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .btn-1 {
-      background: linear-gradient(135deg, #7209b7, #b5179e);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
+    .btn-1 { background: linear-gradient(135deg, #e0183a, var(--rojo-oscuro)); }
+    .btn-2 { background: linear-gradient(135deg, #1a8a5f, #0a4a33); }
 
     .btn-solicitar:hover {
       transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
       opacity: 0.95;
     }
 
@@ -267,80 +282,137 @@
       justify-content: center;
       gap: 8px;
       font-size: 0.85rem;
-      color: #b8c1ec;
+      color: #f0dfc2;
       margin-top: 10px;
       font-weight: 500;
     }
 
+    /* Adornos en esquinas */
+    .adorno {
+      position: absolute;
+      font-size: 1.6rem;
+      opacity: .9;
+      pointer-events: none;
+    }
+    .adorno.izq { bottom: 8px; left: 12px; }
+    .adorno.der { bottom: 8px; right: 12px; }
+
     footer {
       margin-top: 24px;
-      font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.78rem;
+      color: rgba(255, 246, 229, 0.7);
       text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      #nieve { display: none; }
     }
   </style>
 </head>
 <body>
 
+  <canvas id="nieve"></canvas>
+
+  <div class="luces" id="luces"></div>
+
   <div class="landing-container">
-    
-    <!-- BOTÓN DE REFERENCIAS MEJORADO (DENTRO DE LA TARJETA CON DESTELLO Y PULSO) -->
+
     <a href="referencias.html" class="btn-referencias-glow">
       <span>⭐</span> Ver Opiniones y Referencias de Clientes <span>➔</span>
     </a>
 
-    <div class="logo-icon">💸</div>
+    <div class="logo-icon">🎅</div>
 
     <h1>Créditos</h1>
+    <p class="subtitulo">Especial de Navidad 🎄</p>
 
     <div class="descripcion">
-      Solicita tu crédito sin ningún tipo de pago inicial o anticipado. Dale click al botón <strong>SOLICITAR</strong> en cualquiera de las dos opciones, marca la cantidad que deseas y sigue los pasos. Al final recibirán en pantalla las opciones disponibles para pedir el crédito. ¡MUCHO ÉXITO!
+      Solicita tu crédito sin ningún tipo de pago inicial o anticipado. Dale click al botón <strong>SOLICITAR</strong> en cualquiera de las dos opciones, marca la cantidad que deseas y sigue los pasos. Al final recibirán en pantalla las opciones disponibles para pedir el crédito. ¡MUCHO ÉXITO Y FELICES FIESTAS! 🎁
     </div>
 
-    <!-- NOTIFICACIÓN ESTÁTICA CON TAMAÑO FIJO -->
     <div id="live-notification" class="toast-inline">
       <div class="punto-verde"></div>
       <div style="line-height: 1.25; width: 100%;">
-        <p id="notif-text" style="font-size: 0.78rem; font-weight: 600; color: #1f0838; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+        <p id="notif-text" style="font-size: 0.78rem; font-weight: 600; color: #0b3d2e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
           <strong>María G.</strong> envió una solicitud por <span class="monto-destacado">$4,500 MXN</span>
         </p>
-        <p id="notif-time" style="font-size: 0.65rem; color: #059669; font-weight: 500; margin-top: 2px;">
-          hace 1 minuto • Solicitud verificada
+        <p id="notif-time" style="font-size: 0.65rem; color: #8f0a20; font-weight: 500; margin-top: 2px;">
+          Ejemplo ilustrativo
         </p>
       </div>
     </div>
 
     <div class="botones-container">
-      <a href="https://o.uvixs.com//tr?offer_id=7&aff_id=14" class="btn-solicitar btn-1">SOLICITAR #1</a>
-      <a href="https://o.uvixs.com//tr?offer_id=10&aff_id=14" class="btn-solicitar btn-2">SOLICITAR #2</a>
+      <a href="https://o.uvixs.com//tr?offer_id=7&aff_id=14" class="btn-solicitar btn-1">🎁 SOLICITAR #1</a>
+      <a href="https://o.uvixs.com//tr?offer_id=10&aff_id=14" class="btn-solicitar btn-2">🎄 SOLICITAR #2</a>
     </div>
 
     <div class="seguridad">
       <span>🔒</span> Proceso 100% seguro y sin pagos previos.
     </div>
+
+    <span class="adorno izq">🔔</span>
+    <span class="adorno der">🔔</span>
   </div>
 
   <footer>
-    Recuerda que mientras más solicitudes envíes las posibilidades de ser aprobado aumentan•
+    Recuerda que mientras más solicitudes envíes las posibilidades de ser aprobado aumentan • ¡Felices fiestas! ❄️
   </footer>
 
   <script>
+    // Luces
+    const luces = document.getElementById("luces");
+    const n = Math.ceil(window.innerWidth / 38);
+    for (let i = 0; i < n; i++) luces.appendChild(document.createElement("span"));
+
+    // Nieve
+    const c = document.getElementById("nieve");
+    const ctx = c.getContext("2d");
+    let copos = [];
+    function ajustar() {
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+    }
+    ajustar();
+    window.addEventListener("resize", ajustar);
+    for (let i = 0; i < 70; i++) {
+      copos.push({
+        x: Math.random() * c.width,
+        y: Math.random() * c.height,
+        r: Math.random() * 2.5 + 1,
+        v: Math.random() * 0.8 + 0.4,
+        d: Math.random() * Math.PI * 2
+      });
+    }
+    function nevar() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      copos.forEach(f => {
+        f.y += f.v;
+        f.d += 0.01;
+        f.x += Math.sin(f.d) * 0.4;
+        if (f.y > c.height) { f.y = -5; f.x = Math.random() * c.width; }
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      requestAnimationFrame(nevar);
+    }
+    nevar();
+
+    // Notificaciones (ejemplos ilustrativos)
     const actividades = [
-      { texto: "envió una solicitud por", nombre: "Martha B.", monto: "$3,500 MXN", tiempo: "hace 1 minuto" },
-      { texto: "fue aprobado por", nombre: "Roberto M.", monto: "$6,000 MXN", tiempo: "hace unos segundos" },
-      { texto: "inició su trámite por", nombre: "Carmen L.", monto: "$3,000 MXN", tiempo: "hace 3 minutos" },
-      { texto: "recibió su crédito de", nombre: "Ivána P.", monto: "$5,500 MXN", tiempo: "hace 2 minutos" },
-      { texto: "envió una solicitud por", nombre: "Arturo Z.", monto: "$2,500 MXN", tiempo: "hace 30 segundos" },
-      { texto: "fue aprobada por", nombre: "Judith F.", monto: "$6,000 MXN", tiempo: "hace 4 minutos" },
-      { texto: "completó su registro por", nombre: "Ana H.", monto: "$4,000 MXN", tiempo: "hace 2 minutos" },
-      { texto: "envió una solicitud por", nombre: "Marcela V.", monto: "$3,500 MXN", tiempo: "hace 7 minutos" },
-      { texto: "fue aprobada por", nombre: "Darley G.", monto: "$5,000 MXN", tiempo: "hace unos segundos" },
-      { texto: "inició su trámite por", nombre: "Dina F.", monto: "$3,000 MXN", tiempo: "hace 3 minutos" },
-      { texto: "recibió su crédito de", nombre: "Jhonatan Z.", monto: "$2,500 MXN", tiempo: "hace 6 minutos" },
-      { texto: "envió una solicitud por", nombre: "Irving P.", monto: "$2,500 MXN", tiempo: "hace 42 segundos" },
-      { texto: "fue aprobada por", nombre: "Alexandra T.", monto: "$2,000 MXN", tiempo: "hace 6 minutos" },
-      { texto: "completó su registro por", nombre: "Samantha M.", monto: "$4,000 MXN", tiempo: "hace 9 minutos" },
-      { texto: "recibió su crédito de", nombre: "Angie H.", monto: "$1,700 MXN", tiempo: "hace 5 minutos" }
+      { texto: "envió una solicitud por", nombre: "Martha B.", monto: "$3,500 MXN" },
+      { texto: "inició su trámite por", nombre: "Carmen L.", monto: "$3,000 MXN" },
+      { texto: "envió una solicitud por", nombre: "Arturo Z.", monto: "$2,500 MXN" },
+      { texto: "completó su registro por", nombre: "Ana H.", monto: "$4,000 MXN" },
+      { texto: "envió una solicitud por", nombre: "Marcela V.", monto: "$3,500 MXN" },
+      { texto: "inició su trámite por", nombre: "Dina F.", monto: "$3,000 MXN" },
+      { texto: "envió una solicitud por", nombre: "Irving P.", monto: "$2,500 MXN" },
+      { texto: "completó su registro por", nombre: "Samantha M.", monto: "$4,000 MXN" }
     ];
 
     let indice = 0;
@@ -350,12 +422,10 @@
 
     function mostrarNotificacion() {
       toast.classList.remove('visible');
-
       setTimeout(() => {
         const item = actividades[indice];
         notifText.innerHTML = `<strong>${item.nombre}</strong> ${item.texto} <span class="monto-destacado">${item.monto}</span>`;
-        notifTime.textContent = `${item.tiempo} • Solicitud verificada`;
-
+        notifTime.textContent = "felicidades";
         toast.classList.add('visible');
         indice = (indice + 1) % actividades.length;
       }, 1500);
